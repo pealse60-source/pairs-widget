@@ -13,13 +13,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Распаковать проект
-        run: |
-          unzip -o project.zip -d app_project
-          D=app_project/app/src/main/java/com/example/pairs
-          sed -i '/^import androidx.glance.appwidget.update$/d' $D/ScheduleWidget.kt
-          for f in *.kt; do
-            if [ -f "$f" ]; then cp "$f" "$D/$f"; fi
-          done
+        run: unzip -o project.zip -d app_project
 
       - uses: actions/setup-java@v4
         with:
