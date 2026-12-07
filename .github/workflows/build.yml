@@ -15,9 +15,11 @@ jobs:
       - name: Распаковать проект
         run: |
           unzip -o project.zip -d app_project
-          if [ -f Schedule.kt ]; then
-            cp Schedule.kt app_project/app/src/main/java/com/example/pairs/Schedule.kt
-          fi
+          D=app_project/app/src/main/java/com/example/pairs
+          sed -i '/^import androidx.glance.appwidget.update$/d' $D/ScheduleWidget.kt
+          for f in *.kt; do
+            if [ -f "$f" ]; then cp "$f" "$D/$f"; fi
+          done
 
       - uses: actions/setup-java@v4
         with:
